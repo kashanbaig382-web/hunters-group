@@ -79,6 +79,40 @@ const services = [
 
 ];
 
+const serviceVisuals = [
+  {
+    image: "/services/ecommerce.png",
+    description:
+      "Build and grow your online business through marketplace management and e-commerce solutions.",
+  },
+  {
+    image: "/services/import.png",
+    description:
+      "Discover reliable suppliers and simplify your international product sourcing journey.",
+  },
+  {
+    image: "/services/export.png",
+    description:
+      "Connect your products with international markets through export support and trade solutions.",
+  },
+  {
+    image: "/services/logistics.png",
+    description:
+      "Coordinate shipping and logistics to move your products efficiently across markets.",
+  },
+  {
+    image: "/services/buyer-support.jpg",
+    description:
+      "Find the right suppliers, products and business opportunities through sourcing support.",
+  },
+  {
+    image: "/services/web-development.png",
+    description:
+      "Build a powerful digital presence with modern websites and tailored web solutions.",
+  },
+];
+
+
 const advantages = [
   {
     icon: Globe2,
@@ -127,6 +161,17 @@ const steps = [
 const tradeFlagsImage =
   "https://placehold.co/600x300/ffffff/0b1b35.png?text=PAKISTAN+%E2%9C%95+CHINA";
 
+
+
+const registrations = [
+  { name: "State Administration for Market Regulation", short: "SAMR" },
+  { name: "Administration for Market Regulation", short: "AMR" },
+  { name: "Ministry of Commerce", short: "MOFCOM" },
+  { name: "Lahore Chamber of Commerce & Industry", short: "LCCI" },
+  { name: "Federal Board of Revenue", short: "FBR" },
+  { name: "Pakistan Single Window", short: "PSW" },
+  { name: "Trade Development Authority of Pakistan", short: "TDAP" },
+];
 export default function Home() {
   const [selectedMember, setSelectedMember] = useState<{
     name: string;
@@ -167,8 +212,40 @@ export default function Home() {
 
   return (
     <main>
-      <header className="site-header">
-        <div className="nav-shell container">
+      <header
+        className="site-header"
+        style={{
+          position: "absolute",
+          top: "10px",
+          left: 0,
+          width: "100%",
+          zIndex: 1000,
+          padding: "0 45px",
+          background: "transparent",
+          border: "none",
+        }}
+      >
+        <div
+          className="nav-shell container"
+          style={{
+            maxWidth: "1380px",
+            width: "100%",
+            minHeight: "76px",
+            margin: "0 auto",
+            padding: "8px 22px",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: "18px",
+            border: "1px solid rgba(255,255,255,0.14)",
+            borderRadius: "999px",
+            background: "rgba(5,19,34,0.92)",
+            backdropFilter: "blur(20px)",
+            WebkitBackdropFilter: "blur(20px)",
+            boxShadow: "0 15px 45px rgba(0,0,0,0.25)",
+          }}
+        >
+          
           <a href="#home" className="brand" aria-label="Hunters Group home">
             <img
               src="/hunters-logo.png"
@@ -222,7 +299,6 @@ export default function Home() {
               Events
             </a>
             <a href="/brands">Brands</a>
-            <a href="#process" onClick={closeMenu}>Our Process</a>
             <a href="/contact" onClick={closeMenu}>Contact</a>
           </nav>
 
@@ -237,7 +313,7 @@ export default function Home() {
       </header>
 
       {/* Homepage update */}
-      <section className="hero hero-premium" id="home">
+      <section className="hero hero-premium hg-hero" id="home">
         <div className="hero-premium-image" aria-hidden="true" />
 
         <div className="hero-premium-content container">
@@ -248,20 +324,20 @@ export default function Home() {
             </div>
 
             <h1>
-              Your Business.
+              Building Businesses.
               <br />
-              <span>Beyond Borders.</span>
+              Connecting <span>The World.</span>
             </h1>
 
             <p className="hero-description">
-              From e-commerce and international sourcing to import, export
-              and warehousing — we help connect your business to new
-              opportunities across global markets.
+              From e-commerce and international sourcing to import, export,
+              logistics and web development — we turn opportunities
+              into real business growth.
             </p>
 
             <div className="hero-actions">
               <a href="#services" className="button button-primary">
-                Explore Our Services <ArrowRight size={17} />
+                Explore Our Services <ArrowUpRight size={17} />
               </a>
 
               <a
@@ -270,20 +346,43 @@ export default function Home() {
                 rel="noreferrer"
                 className="button button-secondary"
               >
-                <MessageCircle size={17} /> Let&apos;s Talk
-                <ArrowUpRight size={16} />
+                <MessageCircle size={17} /> Get a Consultation
               </a>
             </div>
 
-            <div className="hero-premium-points">
-              <span><ShieldCheck size={19} /> Business-focused solutions</span>
-              <span><Globe2 size={19} /> Global trade support</span>
-              <span><Handshake size={19} /> Multiple services, one partner</span>
+            <div className="hg-hero-stats">
+              <div className="hg-stat">
+                <Boxes size={29} />
+                <div><strong>6+</strong><span>Core Services</span></div>
+              </div>
+              <div className="hg-stat">
+                <Globe2 size={29} />
+                <div><strong>Global</strong><span>Trade Network</span></div>
+              </div>
+              <div className="hg-stat">
+                <Handshake size={29} />
+                <div><strong>Business</strong><span>Partnerships</span></div>
+              </div>
             </div>
+          </div>
+        </div>
 
-            <a href="#services" className="hero-scroll-link">
-              <span>↓</span> SCROLL TO DISCOVER
-            </a>
+        <div className="trade-partnership-card hg-partnership-card">
+          <div className="trade-partnership-image">
+            <img
+              src="/pakistan-china.png"
+              alt="Pakistan and China flags representing international trade"
+            />
+          </div>
+
+          <div className="trade-partnership-content">
+            <span className="trade-partnership-label">
+              INTERNATIONAL PARTNERSHIP
+            </span>
+
+            <h3>Pakistan × China</h3>
+
+            <p>Connecting Markets. Creating Opportunities.</p>
           </div>
         </div>
 
@@ -293,126 +392,197 @@ export default function Home() {
         </div>
       </section>
 
-      <div className="trade-partnership-card">
-        <div className="trade-partnership-image">
-          <img
-            src="/pakistan-china.png"
-            alt="Pakistan and China flags representing international trade"
-          />
+      <section className="overflow-hidden border-y border-white/10 bg-[#07182b] py-5">
+        <style jsx>{`
+    .temp-marquee {
+      display: flex;
+      width: max-content;
+      animation: tempLeft 25s linear infinite;
+    }
+
+    .temp-marquee.reverse {
+      animation-name: tempRight;
+      animation-duration: 30s;
+    }
+
+    .temp-group {
+      display: flex;
+      align-items: center;
+      gap: 55px;
+      padding-right: 55px;
+    }
+
+    .temp-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      white-space: nowrap;
+      color: #dbeafe;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .temp-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: #22d3ee;
+      box-shadow: 0 0 12px #22d3ee;
+    }
+
+    @keyframes tempLeft {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    @keyframes tempRight {
+      from { transform: translateX(-50%); }
+      to { transform: translateX(0); }
+    }
+
+    .temp-marquee:hover {
+      animation-play-state: paused;
+    }
+  `}</style>
+
+        <div className="overflow-hidden">
+          <div className="temp-marquee">
+            {[1, 2].map((n) => (
+              <div className="temp-group" key={n}>
+                {[
+                  "Global Trade Support",
+                  "Professional Approach",
+                  "Shipping Coordination",
+                  "Storage Solutions",
+                  "E-Commerce Solutions",
+                  "Import & Export Services",
+                ].map((item) => (
+                  <div className="temp-item" key={item}>
+                    <span className="temp-dot" />
+                    {item}
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
 
-        <div className="trade-partnership-content">
-          <span className="trade-partnership-label">
-            INTERNATIONAL PARTNERSHIP
-          </span>
-
-          <h3>Pakistan × China</h3>
-
-          <p>Connecting Markets. Creating Opportunities.</p>
-        </div>
-      </div>
-
-
-      <section className="trust-strip" aria-label="Our approach">
-        <div className="container trust-grid">
-          <div><Globe2 /><span>Global Trade Support</span></div>
-          <div><ShieldCheck /><span>Professional Approach</span></div>
-          <div><Ship /><span>Shipping Coordination</span></div>
-          <div><Warehouse /><span>Storage Solutions</span></div>
+        <div className="mt-5 overflow-hidden">
+          <div className="temp-marquee reverse">
+            {[1, 2].map((n) => (
+              <div className="temp-group" key={n}>
+                {[
+                  "Business Growth",
+                  "Reliable Partnerships",
+                  "Global Opportunities",
+                  "Logistics Management",
+                  "Buyer Support",
+                  "Professional Solutions",
+                ].map((item) => (
+                  <div className="temp-item" key={item}>
+                    <span className="temp-dot" />
+                    {item}
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
+      <section className="hg-services-v3" id="services">
 
-      <section className="section services-section" id="services">
-        <div className="container">
-          <div className="services-redesign-heading">
-            <div>
-              <span className="eyebrow">OUR SERVICES</span>
+        <div className="hg-services-v3-wrap">
+
+          {/* HEADER */}
+
+          <div className="hg-services-v3-header">
+
+            <div className="hg-services-v3-heading">
+              <span className="hg-services-v3-eyebrow">
+                <span />
+                WHAT WE DO
+              </span>
+
               <h2>
-                Solutions built for
+                Business Solutions
                 <br />
-                <span>your next stage of growth.</span>
+                Built for <span>Global Growth.</span>
               </h2>
             </div>
 
-            <div className="services-redesign-intro">
+            <div className="hg-services-v3-intro">
               <p>
-                From online marketplaces to international trade, explore
-                business solutions designed around your goals.
+                From e-commerce and international sourcing to
+                logistics and web development, we bring the
+                right solutions together to move your business forward.
               </p>
-              <a href="/contact" className="services-view-all">
-                Discuss your requirements <ArrowRight size={16} />
+
+              <a href="/contact">
+                Discuss your requirements
+                <ArrowUpRight size={19} />
               </a>
             </div>
+
           </div>
 
-          <div className="services-redesign-grid">
-            {services.map((service) => {
-              const Icon = service.icon;
+          {/* SERVICES */}
 
+          <div className="hg-services-v3-grid">
 
-              const serviceImages: Record<string, string> = {
-                ecommerce: "/services/ecommerce.png",
-                import: "/services/import.png",
-                export: "/services/export.png",
-                logistics: "/services/logistics.png",
-                "buyer-sourcing": "/services/buyer-support.jpg",
-                "web-development": "/services/web-development.png",
-              };
-
+            {services.map((service, index) => {
+              const visual = serviceVisuals[index];
 
               return (
-                <article
-                  className="service-redesign-card"
+                <a
+                  href={`/services/${service.slug}`}
+                  className="hg-services-v3-card"
                   key={service.number}
                 >
-                  <a
-                    href={`/services/${service.slug}`}
-                    className="service-redesign-image"
-                    aria-label={`Explore ${service.title}`}
-                  >
-                    <img
-                      src={serviceImages[service.slug]}
-                      alt={service.title}
-                      loading="lazy"
-                    />
-                    <span className="service-redesign-number">
-                      {service.number}
-                    </span>
-                    <span className="service-redesign-image-arrow">
-                      <ArrowUpRight size={20} />
-                    </span>
-                  </a>
 
-                  <div className="service-redesign-content">
-                    <div className="service-redesign-icon">
-                      <Icon size={22} />
+                  <img
+                    src={visual.image}
+                    alt={service.title}
+                    className="hg-services-v3-image"
+                  />
+
+                  <div className="hg-services-v3-image-overlay" />
+
+                  <div className="hg-services-v3-content">
+
+                    <div className="hg-services-v3-top">
+                      <span>
+                        SERVICE / 0{index + 1}
+                      </span>
+
+                      <ArrowUpRight size={19} />
                     </div>
 
-                    <h3>{service.title}</h3>
-                    <p>{service.description}</p>
+                    <div className="hg-services-v3-info">
 
-                    <a
-                      href={`/services/${service.slug}`}
-                      className="service-redesign-link"
-                    >
-                      Explore Service <ArrowRight size={16} />
-                    </a>
+                      <h3>{service.title}</h3>
+
+                      <p>{visual.description}</p>
+
+                      <span className="hg-services-v3-link">
+                        EXPLORE SERVICE
+                        <ArrowUpRight size={15} />
+                      </span>
+
+                    </div>
+
                   </div>
-                </article>
+
+                </a>
               );
             })}
+
           </div>
 
-          <div className="services-redesign-bottom">
-            <span>ONE PARTNER. MULTIPLE BUSINESS SOLUTIONS.</span>
-            <a href="/contact">
-              Let&apos;s discuss your goals <ArrowUpRight size={16} />
-            </a>
-          </div>
         </div>
-      </section>
 
+      </section>
 
       {/* Registrations & Affiliations */}
       <section className="registrations-section section" id="registrations">
@@ -426,27 +596,32 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="registrations-grid">
-            {[
-              { name: "State Administration for Market Regulation", short: "SAMR" },
-              { name: "Administration for Market Regulation", short: "AMR" },
-              { name: "Ministry of Commerce", short: "MOFCOM" },
-              { name: "Lahore Chamber of Commerce & Industry", short: "LCCI" },
-              { name: "Federal Board of Revenue", short: "FBR" },
-              { name: "Pakistan Single Window", short: "PSW" },
-              { name: "Trade Development Authority of Pakistan", short: "TDAP" },
-            ].map((org) => (
-              <div className="registration-card" key={org.short}>
-                <div className="registration-logo">
-                  <img
-                    src={`/${org.short.toLowerCase()}.png`}
-                    alt={`${org.name} logo`}
-                    loading="lazy"
-                  />
+          <div className="registrations-marquee">
+            <div className="registrations-marquee-track">
+
+              {[0, 1].map((group) => (
+                <div
+                  className="registrations-marquee-group"
+                  key={group}
+                  aria-hidden={group === 1}
+                >
+                  {registrations.map((org) => (
+                    <div className="registration-marquee-card" key={org.short}>
+                      <div className="registration-marquee-logo">
+                        <img
+                          src={`/${org.short.toLowerCase()}.png`}
+                          alt={group === 0 ? `${org.name} logo` : ""}
+                          loading="lazy"
+                        />
+                      </div>
+
+                      <h3>{org.name}</h3>
+                    </div>
+                  ))}
                 </div>
-                <h3>{org.name}</h3>
-              </div>
-            ))}
+              ))}
+
+            </div>
           </div>
         </div>
       </section>
