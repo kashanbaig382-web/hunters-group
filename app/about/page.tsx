@@ -219,7 +219,6 @@ export default function AboutPage() {
               Building Businesses.
               <span>Connecting the World.</span>
             </h1>
-
             <p>
               Empowering businesses through innovation, technology,
               e-commerce solutions, digital services, and global trade.
@@ -268,7 +267,6 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-
 
       {/* OUR STORY */}
       <section className="about-story" id="about-hunters">

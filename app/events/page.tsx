@@ -93,7 +93,7 @@ const pastEvents = [
   },
 ];
 
-const showUpcomingEvent = false;
+const showUpcomingEvent = true;
 
 
 export default function EventsPage() {
@@ -252,13 +252,13 @@ export default function EventsPage() {
             });
           }}
           className="upcoming-event-float"
-          aria-label="View upcoming event on October 30, 2026"
+          aria-label="View upcoming event: PNY Job Fair 2026"
         >
           <span className="upcoming-event-live-dot" />
 
           <span className="upcoming-event-float-copy">
             <strong>Upcoming Event</strong>
-            <span>Pakistan Youth Impact Summit · 30 Oct</span>
+            <span>PNY Job Fair 2026 · 19 Dec</span>
           </span>
 
           <span className="upcoming-event-float-arrow">↓</span>
@@ -362,12 +362,111 @@ export default function EventsPage() {
         </div>
       </section>
 
+
       {/* Upcoming Events */}
       <section
         id="upcoming-events"
         className="scroll-mt-28 bg-slate-50 px-6 py-20 md:px-10"
       >
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-12">
+            <p className="mb-3 text-sm font-bold uppercase tracking-widest text-blue-600">
+              What's Coming Next
+            </p>
+
+            <h2 className="text-3xl font-bold md:text-4xl">
+              Upcoming Events
+            </h2>
+
+            <p className="mt-4 max-w-2xl leading-7 text-slate-600">
+              Explore upcoming events where Hunters Group connects with
+              industry professionals, talented individuals and new opportunities.
+            </p>
+          </div>
+
+          <article className="group overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+            <div className="relative overflow-hidden bg-gradient-to-br from-[#102b52] via-[#163d70] to-[#07182f] px-7 py-12 text-white md:px-12 md:py-16">
+              <div className="absolute -right-20 -top-24 h-72 w-72 rounded-full border border-white/10" />
+              <div className="absolute -right-8 -top-12 h-52 w-52 rounded-full border border-white/10" />
+
+              <div className="relative z-10 max-w-3xl">
+                <span className="inline-flex items-center gap-2 rounded-full border border-blue-300/30 bg-blue-400/10 px-4 py-2 text-xs font-bold uppercase tracking-widest text-blue-200">
+                  <span className="h-2 w-2 rounded-full bg-green-400" />
+                  Upcoming Event · 2026
+                </span>
+
+                <p className="mt-8 text-sm font-semibold uppercase tracking-[0.25em] text-blue-300">
+                  PNY Trainings
+                </p>
+
+                <h3 className="mt-3 text-4xl font-bold leading-tight md:text-6xl">
+                  PNY Job Fair
+                  <span className="block text-blue-300">2026</span>
+                </h3>
+
+                <p className="mt-5 max-w-xl text-base leading-8 text-blue-100/80 md:text-lg">
+                  Hunters Group is attending PNY Job Fair 2026 to
+                  connect with emerging talent, meet professionals
+                  and explore new opportunities.
+                </p>
+              </div>
+
+              <div className="relative z-10 mt-10 grid gap-4 border-t border-white/15 pt-7 sm:grid-cols-3">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-widest text-blue-300">
+                    Date
+                  </p>
+                  <p className="mt-2 text-lg font-bold">19 December 2026</p>
+                </div>
+
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-widest text-blue-300">
+                    Time
+                  </p>
+                  <p className="mt-2 text-lg font-bold">9 AM – 5 PM</p>
+                </div>
+
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-widest text-blue-300">
+                    Venue
+                  </p>
+                  <p className="mt-2 text-lg font-bold">
+                    Arfa Karim Tower, 3rd Floor
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="grid gap-8 p-7 md:grid-cols-[1fr_auto] md:items-center md:p-10">
+              <div>
+                <span className="text-xs font-bold uppercase tracking-widest text-blue-600">
+                  Meet Us There
+                </span>
+
+                <h4 className="mt-3 text-xl font-bold text-slate-900">
+                  Hunters Group will be attending
+                </h4>
+
+                <p className="mt-3 max-w-2xl leading-7 text-slate-600">
+                  Join us at the event for professional networking,
+                  career discussions and potential opportunities.
+                </p>
+              </div>
+
+              <a
+                href="https://wa.me/923238874539?text=Hello%20Hunters%20Group%2C%20I%20would%20like%20more%20details%20about%20your%20participation%20in%20PNY%20Job%20Fair%202026."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-3 rounded-xl bg-[#102b52] px-7 py-4 text-sm font-bold !text-white transition hover:bg-blue-700"
+              >
+                Contact for Details
+                <ArrowUpRight size={18} />
+              </a>
+            </div>
+          </article>
+        </div>
       </section>
+
 
 
       {/* Image Popup */}
